@@ -98,7 +98,7 @@ public abstract class Enemy extends Actor {
             return;
         }
         hitPoints -= damage;
-        stun = 9;
+        stun = 20;
         flash = 12;
         Greenfoot.playSound("hit.wav");
         if (hitPoints <= 0) {

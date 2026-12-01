@@ -46,7 +46,7 @@ public class ArenaWorld extends World {
             if (spawnTimer <= 0) {
                 spawnEnemy();
                 remaining--;
-                spawnTimer = 35;
+                spawnTimer = 60;
             }
             return;
         }
@@ -67,10 +67,16 @@ public class ArenaWorld extends World {
 
     private void startNextWave() {
         wave++;
+        if (wave > 1) {
+            knight.recover();
+        }
         remaining = waves.getEnemyCount(wave);
         spawnTimer = 65;
         betweenWaves = 120;
         String message = "WAVE " + wave;
+        if (wave > 1) {
+            message += " - HEALTH RECOVERED";
+        }
         if (wave == 6) {
             knight.upgrade();
             message = "UPGRADE: FULL HEALTH + DOUBLE DAMAGE";
@@ -122,13 +128,13 @@ public class ArenaWorld extends World {
         double dx = target.getX() - x;
         double dy = target.getY() - y;
         double distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance > 83) {
+        if (distance > 105) {
             return false;
         }
         if (distance <= 1) {
             return true;
         }
-        return (dx * faceX + dy * faceY) / distance >= 0.15;
+        return (dx * faceX + dy * faceY) / distance >= -0.50;
     }
 
     public void hitEnemies(int x, int y, double faceX, double faceY, int damage) {

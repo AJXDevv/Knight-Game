@@ -4,7 +4,7 @@ public class BossEnemy extends Enemy {
     private int shootTimer = 85;
 
     public BossEnemy() {
-        super("enemy.png", 18, 1.05, 1000);
+        super("enemy.png", 12, 1.05, 1000);
         GreenfootImage image = new GreenfootImage("enemy.png");
         image.scale(46, 46);
         image.setColor(new Color(250, 205, 90));
@@ -23,7 +23,7 @@ public class BossEnemy extends Enemy {
                 shot.turnTowards(knight.getX(), knight.getY());
                 shot.turn(i * 20);
             }
-            shootTimer = 110;
+            shootTimer = 180;
         }
     }
 }

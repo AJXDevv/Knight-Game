@@ -30,7 +30,7 @@ public class MageEnemy extends Enemy {
             Projectile shot = new Projectile();
             arena.addObject(shot, getX(), getY());
             shot.turnTowards(knight.getX(), knight.getY());
-            shootTimer = 95;
+            shootTimer = 165;
         }
     }
 }

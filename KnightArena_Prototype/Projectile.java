@@ -13,7 +13,7 @@ public class Projectile extends Actor {
             return;
         }
         ArenaWorld arena = (ArenaWorld) getWorld();
-        move(5);
+        move(4);
         life--;
         if (life <= 0 || !arena.canOccupy(getX(), getY(), 4)) {
             arena.removeObject(this);

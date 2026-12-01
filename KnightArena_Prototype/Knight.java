@@ -66,7 +66,7 @@ public class Knight extends Actor {
     }
 
     private void swordAttack(ArenaWorld arena) {
-        attackCooldown = 28;
+        attackCooldown = 20;
         int angle = (int) Math.round(Math.toDegrees(Math.atan2(faceY, faceX)));
         arena.addObject(new Slash(angle), getX(), getY());
         Greenfoot.playSound("swing.wav");
@@ -78,12 +78,16 @@ public class Knight extends Actor {
             return false;
         }
         health--;
-        invulnerable = 60;
+        invulnerable = 110;
         Greenfoot.playSound("hurt.wav");
         if (health <= 0 && getWorld() instanceof ArenaWorld) {
             ((ArenaWorld) getWorld()).finish(false);
         }
         return true;
+    }
+
+    public void recover() {
+        health = Math.min(5, health + 3);
     }
 
     public void upgrade() {
