@@ -1,31 +1,29 @@
 import greenfoot.*;
 
-/**
- * Holds the rules for the waves: how many waves there are,
- * how many enemies each wave has, and which enemy to create.
- * It keeps no state. ArenaWorld still tracks the current wave number.
- */
 public class WaveManager {
-    public static final int TOTAL_WAVES = 5;
+    public static final int TOTAL_WAVES = 10;
 
-    /** How many enemies spawn in the given wave (4 / 6 / 8 / 10 / 12). */
     public int getEnemyCount(int wave) {
-        return 2 + (wave * 2);
+        if (wave == TOTAL_WAVES) {
+            return 9;
+        }
+        return 2 + wave * 2;
     }
 
-    /** Creates the next enemy for the given wave. */
-    public Enemy createEnemy(int wave) {
-        if (Greenfoot.getRandomNumber(100) < getFastChance(wave)) {
+    public Enemy createEnemy(int wave, int remaining) {
+        if (wave == TOTAL_WAVES && remaining == getEnemyCount(wave)) {
+            return new BossEnemy();
+        }
+        int chance = Greenfoot.getRandomNumber(100);
+        if (wave >= 6 && (remaining == getEnemyCount(wave) || chance < 25)) {
+            return new MageEnemy();
+        }
+        if (wave >= 6 && chance < 55) {
+            return new FastEnemy();
+        }
+        if (wave >= 3 && wave < 6 && chance < 25 + 5 * (wave - 3)) {
             return new FastEnemy();
         }
         return new BasicEnemy();
-    }
-
-    /** Chance (in percent) that an enemy is fast: 0 / 0 / 25 / 30 / 35. */
-    private int getFastChance(int wave) {
-        if (wave < 3) {
-            return 0;
-        }
-        return 25 + (5 * (wave - 3));
     }
 }
