@@ -1,8 +1,8 @@
 import greenfoot.*;
 
-public class EndWorld extends World {
+public class EndWorld extends GameWorld {
     public EndWorld(boolean victory, int score, int wavesCleared, int defeated) {
-        super(960, 600, 1);
+        super();
         GreenfootImage bg = new GreenfootImage("arena_bg.png");
         bg.setColor(new Color(0, 0, 0, 175));
         bg.fillRect(0, 0, 960, 600);
@@ -10,7 +10,7 @@ public class EndWorld extends World {
         String title = "GAME OVER";
         Color color = new Color(237, 128, 125);
         if (victory) {
-            title = "ARENA CHAMPION!";
+            title = "VICTORY!";
             color = new Color(244, 210, 143);
         }
         addObject(new TextLabel(title, 54, color), 480, 130);

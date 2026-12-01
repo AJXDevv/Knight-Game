@@ -6,7 +6,6 @@ public class Knight extends Actor {
     private double faceX = 0;
     private double faceY = -1;
     private int health = 5;
-    private int damage = 1;
     private int attackCooldown = 0;
     private int invulnerable = 0;
 
@@ -70,7 +69,7 @@ public class Knight extends Actor {
         int angle = (int) Math.round(Math.toDegrees(Math.atan2(faceY, faceX)));
         arena.addObject(new Slash(angle), getX(), getY());
         Greenfoot.playSound("swing.wav");
-        arena.hitEnemies(getX(), getY(), faceX, faceY, damage);
+        arena.hitEnemies(getX(), getY(), faceX, faceY);
     }
 
     public boolean hurt() {
@@ -88,11 +87,6 @@ public class Knight extends Actor {
 
     public void recover() {
         health = Math.min(5, health + 3);
-    }
-
-    public void upgrade() {
-        health = 5;
-        damage = 2;
     }
 
     public int getHealth() { return health; }

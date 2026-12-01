@@ -1,7 +1,7 @@
 import greenfoot.*;
 import java.util.List;
 
-public class ArenaWorld extends World {
+public class ArenaWorld extends GameWorld {
     private Knight knight;
     private int wave = 0;
     private int score = 0;
@@ -15,9 +15,9 @@ public class ArenaWorld extends World {
     private WaveManager waves = new WaveManager();
 
     public ArenaWorld() {
-        super(960, 600, 1);
+        super();
         setBackground("arena_bg.png");
-        setPaintOrder(Hud.class, TextLabel.class, Slash.class, Projectile.class, Knight.class, Enemy.class, Obstacle.class);
+        setPaintOrder(Hud.class, TextLabel.class, Slash.class, Knight.class, Enemy.class, Obstacle.class);
         addObject(new Obstacle("pillar.png", 23, 23), 250, 200);
         addObject(new Obstacle("pillar.png", 23, 23), 710, 402);
         addObject(new Obstacle("crate.png", 23, 20), 738, 216);
@@ -31,6 +31,7 @@ public class ArenaWorld extends World {
     }
 
     public void act() {
+        super.act();
         if (finished) {
             return;
         }
@@ -54,7 +55,6 @@ public class ArenaWorld extends World {
             betweenWaves = 120;
             return;
         }
-        removeObjects(getObjects(Projectile.class));
         betweenWaves--;
         if (betweenWaves <= 0) {
             if (wave == WaveManager.TOTAL_WAVES) {
@@ -77,11 +77,8 @@ public class ArenaWorld extends World {
         if (wave > 1) {
             message += " - HEALTH RECOVERED";
         }
-        if (wave == 6) {
-            knight.upgrade();
-            message = "UPGRADE: FULL HEALTH + DOUBLE DAMAGE";
-        } else if (wave == 10) {
-            message = "FINAL WAVE - ARENA CHAMPION";
+        if (wave == WaveManager.TOTAL_WAVES) {
+            message = "FINAL WAVE";
         }
         if (waveLabel != null) {
             removeObject(waveLabel);
@@ -99,7 +96,7 @@ public class ArenaWorld extends World {
             int dx = x - knight.getX();
             int dy = y - knight.getY();
             if (dx * dx + dy * dy > 175 * 175 && canOccupy(x, y, 24)) {
-                addObject(waves.createEnemy(wave, remaining), x, y);
+                addObject(waves.createEnemy(wave), x, y);
                 return;
             }
         }
@@ -108,7 +105,7 @@ public class ArenaWorld extends World {
         if (knight.getX() < 480) {
             x = 845;
         }
-        addObject(waves.createEnemy(wave, remaining), x, 320);
+        addObject(waves.createEnemy(wave), x, 320);
     }
 
     public boolean canOccupy(double x, double y, int radius) {
@@ -137,15 +134,10 @@ public class ArenaWorld extends World {
         return (dx * faceX + dy * faceY) / distance >= -0.50;
     }
 
-    public void hitEnemies(int x, int y, double faceX, double faceY, int damage) {
+    public void hitEnemies(int x, int y, double faceX, double faceY) {
         for (Enemy enemy : getObjects(Enemy.class)) {
             if (inSwordRange(x, y, faceX, faceY, enemy)) {
-                enemy.takeHit(damage);
-            }
-        }
-        for (Projectile shot : getObjects(Projectile.class)) {
-            if (inSwordRange(x, y, faceX, faceY, shot)) {
-                shot.deflect();
+                enemy.takeHit(1);
             }
         }
     }

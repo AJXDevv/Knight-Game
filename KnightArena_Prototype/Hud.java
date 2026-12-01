@@ -45,11 +45,7 @@ public class Hud extends Actor {
         image.drawImage(new GreenfootImage("WAVE " + wave + " / " + WaveManager.TOTAL_WAVES, 25, gold, clear), 365, 8);
         image.drawImage(new GreenfootImage("ENEMIES LEFT: " + left, 18, Color.WHITE, clear), 365, 44);
         image.drawImage(new GreenfootImage("SCORE " + score, 23, gold, clear), 700, 10);
-        String sword = "SWORD LEVEL 1";
-        if (wave >= 6) {
-            sword = "SWORD LEVEL 2";
-        }
-        image.drawImage(new GreenfootImage(sword, 18, Color.WHITE, clear), 700, 45);
+        image.drawImage(new GreenfootImage("100 POINTS / ENEMY", 16, Color.WHITE, clear), 700, 45);
         setImage(image);
     }
 }
