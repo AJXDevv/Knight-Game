@@ -55,7 +55,7 @@ public abstract class Enemy extends Actor {
         move(arena, knight);
     }
 
-    /** Default behavior: walk straight at the knight and slide around obstacles. */
+    /** Default behavior: walk straight at the knight. Stops when blocked by an obstacle. */
     protected void move(ArenaWorld arena, Knight knight) {
         double dx = knight.getX() - exactX;
         double dy = knight.getY() - exactY;
@@ -66,28 +66,12 @@ public abstract class Enemy extends Actor {
 
         double sx = dx / distance * speed;
         double sy = dy / distance * speed;
-        boolean movedX = false;
-        boolean movedY = false;
 
         if (arena.canOccupy(exactX + sx, exactY, COLLISION_RADIUS)) {
             exactX += sx;
-            movedX = true;
         }
         if (arena.canOccupy(exactX, exactY + sy, COLLISION_RADIUS)) {
             exactY += sy;
-            movedY = true;
-        }
-
-        // If an obstacle blocks the direct route, follow its side.
-        if (!movedX && !movedY) {
-            double side = ((getX() + getY()) % 2 == 0) ? 1 : -1;
-            if (arena.canOccupy(exactX - sy * side, exactY + sx * side, COLLISION_RADIUS)) {
-                exactX -= sy * side;
-                exactY += sx * side;
-            } else if (arena.canOccupy(exactX + sy * side, exactY - sx * side, COLLISION_RADIUS)) {
-                exactX += sy * side;
-                exactY -= sx * side;
-            }
         }
         setLocation((int) Math.round(exactX), (int) Math.round(exactY));
     }

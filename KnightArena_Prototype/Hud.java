@@ -1,11 +1,6 @@
 import greenfoot.*;
 
 public class Hud extends Actor {
-    private int oldHealth = -1;
-    private int oldWave = -1;
-    private int oldScore = -1;
-    private int oldLeft = -1;
-
     public Hud() {
         setImage(new GreenfootImage(960, 86));
     }
@@ -19,13 +14,6 @@ public class Hud extends Actor {
         int wave = world.getWave();
         int score = world.getScore();
         int left = world.getEnemiesLeft();
-        if (health == oldHealth && wave == oldWave && score == oldScore && left == oldLeft) {
-            return;
-        }
-        oldHealth = health;
-        oldWave = wave;
-        oldScore = score;
-        oldLeft = left;
         GreenfootImage image = new GreenfootImage(960, 86);
         Color gold = new Color(244, 210, 143);
         Color clear = new Color(0, 0, 0, 0);

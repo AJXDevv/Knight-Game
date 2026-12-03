@@ -121,22 +121,15 @@ public class ArenaWorld extends GameWorld {
         return true;
     }
 
-    private boolean inSwordRange(int x, int y, double faceX, double faceY, Actor target) {
-        double dx = target.getX() - x;
-        double dy = target.getY() - y;
-        double distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance > 105) {
-            return false;
-        }
-        if (distance <= 1) {
-            return true;
-        }
-        return (dx * faceX + dy * faceY) / distance >= -0.50;
-    }
-
     public void hitEnemies(int x, int y, double faceX, double faceY) {
+        // circle in front of knigt
+        double centerX = x + faceX * 50;
+        double centerY = y + faceY * 50;
         for (Enemy enemy : getObjects(Enemy.class)) {
-            if (inSwordRange(x, y, faceX, faceY, enemy)) {
+            double dx = enemy.getX() - centerX;
+            double dy = enemy.getY() - centerY;
+            double distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance <= 55) {
                 enemy.takeHit(1);
             }
         }
