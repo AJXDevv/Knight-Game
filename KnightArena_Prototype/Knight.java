@@ -86,7 +86,7 @@ public class Knight extends Actor {
     }
 
     public void recover() {
-        health = Math.min(5, health + 3);
+        health = Math.min(5, health + 1);
     }
 
     public int getHealth() { return health; }

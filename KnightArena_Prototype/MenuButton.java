@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-/** Simple clickable button. It draws itself, so no button images are needed. */
 public class MenuButton extends Actor {
     private static final int WIDTH = 260;
     private static final int HEIGHT = 56;

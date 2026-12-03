@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-/** Displays the course and team for three seconds. */
 public class SplashWorld extends GameWorld {
     private long startTime = 0;
 

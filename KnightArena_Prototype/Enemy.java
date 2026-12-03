@@ -3,7 +3,6 @@ import greenfoot.*;
 /**
  * Base class for every enemy. It handles everything shared:
  * flashing, stun, contact damage, chasing the knight and taking hits.
- * Subclasses only choose their image and stats.
  */
 public abstract class Enemy extends Actor {
     private static final int CONTACT_RANGE = 31;

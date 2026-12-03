@@ -2,7 +2,7 @@ import greenfoot.*;
 
 public class WaveManager {
     public static final int TOTAL_WAVES = 7;
-    private int[] enemyCounts = {4, 6, 8, 10, 12, 14, 16};
+    private int[] enemyCounts = {8, 8, 10, 12, 16, 20, 24};
 
     public int getEnemyCount(int wave) {
         return enemyCounts[wave - 1];

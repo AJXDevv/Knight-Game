@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-/** Brief sword arc in front of the knight. */
 public class Slash extends Actor {
     private int age = 0;
 

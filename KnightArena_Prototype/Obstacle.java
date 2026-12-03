@@ -1,6 +1,5 @@
 import greenfoot.*;
 
-/** Stone pillars, crates and barrels. They block movement. */
 public class Obstacle extends Actor {
     private final int halfWidth;
     private final int halfHeight;
